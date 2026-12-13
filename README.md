@@ -1,51 +1,68 @@
 # Tehran House Price Prediction
 
-A beginner-friendly regression project that uses apartment features to estimate house prices in Tehran in Toman and US dollars.
+A beginner-friendly Machine Learning project that uses Regression algorithms to estimate apartment prices in Tehran, Iran.
+
+**Author:** Mahan
 
 ## Project Overview
 
-This project explores a Tehran apartment dataset and builds regression models using:
+The goal of this project is to predict apartment prices using property features such as area, number of rooms, parking, warehouse, elevator, and location.
+
+Three regression approaches are explored:
 
 - Simple Linear Regression
 - Multiple Linear Regression
-- Polynomial Regression (degree 2)
+- Polynomial Regression
 
-The notebook is written as a step-by-step learning project with code, explanations, data inspection, cleaning, visualization, model evaluation, and a sample prediction.
+Separate prediction models are developed for prices in Toman and US Dollars.
 
 ## Dataset
 
-The dataset contains the following columns:
+The dataset contains approximately 3,500 apartment records from Tehran.
 
-| Column | Description |
+| Feature | Description |
 |---|---|
 | `Area` | Apartment area in square meters |
 | `Room` | Number of rooms |
-| `Parking` | Whether the apartment has parking |
-| `Warehouse` | Whether the apartment has a warehouse/storage room |
-| `Elevator` | Whether the apartment has an elevator |
-| `Address` | Approximate Tehran neighborhood/address |
-| `Price` | Price in Toman |
-| `Price(USD)` | Price in US dollars |
+| `Parking` | Parking availability |
+| `Warehouse` | Warehouse availability |
+| `Elevator` | Elevator availability |
+| `Address` | Approximate apartment location |
+| `Price` | Apartment price in Toman |
+| `Price(USD)` | Apartment price in US Dollars |
 
-**Dataset file:** `housePrice.csv`
+Dataset file: `housePrice.csv`
 
-The CSV is not included in this repository by default. Add it to the repository root only if you have permission to redistribute it. Otherwise, obtain it from the dataset provider and place it next to the notebook before running the project.
+## Project Workflow
 
-## Workflow
+1. Import the required Python libraries.
+2. Load and inspect the dataset using Pandas.
+3. Convert the `Area` column into numeric values.
+4. Remove records with missing addresses.
+5. Detect unusually large apartment areas using the IQR method.
+6. Clean and explore the dataset.
+7. Visualize apartment area distributions using Matplotlib.
+8. Prepare numerical and categorical features.
+9. Split the dataset into training and testing sets.
+10. Train regression models.
+11. Evaluate model performance.
+12. Predict apartment prices in Toman and USD.
 
-1. Import the Python libraries.
-2. Load and inspect the CSV file.
-3. Convert the `Area` column to numeric values.
-4. Remove rows without an address.
-5. Identify unusually large area values using the IQR upper fence and remove values above that limit.
-6. Explore the cleaned data and visualize the area distribution.
-7. Convert Boolean features to numeric values and encode `Address` using one-hot encoding.
-8. Split the data into training and testing sets.
-9. Train Simple Linear, Multiple Linear, and Polynomial Regression models.
-10. Evaluate predictions using MAE, RMSE, and R².
-11. Make sample price predictions in Toman and USD.
+## Machine Learning Models
 
-## Libraries
+### 1. Simple Linear Regression
+
+Uses apartment area as a single input feature to estimate price.
+
+### 2. Multiple Linear Regression
+
+Uses multiple apartment features, including area, rooms, amenities, and location.
+
+### 3. Polynomial Regression
+
+Uses polynomial features to model possible nonlinear relationships between apartment area and price.
+
+## Libraries and Tools
 
 - Python
 - Pandas
@@ -56,41 +73,39 @@ The CSV is not included in this repository by default. Add it to the repository 
 
 ## Installation
 
-Create and activate a Python environment, then install the required packages:
+Install the required libraries:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the Notebook
+## How to Run
 
 1. Clone or download this repository.
-2. Place `housePrice.csv` in the same folder as the notebook.
+2. Make sure `housePrice.csv` is in the project folder.
 3. Install the required libraries.
-4. Open Jupyter Notebook or JupyterLab.
-5. Open `Tehran_House_Price_Regression_Project.ipynb` and run the cells from top to bottom.
+4. Open Jupyter Notebook.
+5. Open `Price-Prediction.ipynb`.
+6. Run the notebook cells from top to bottom.
 
 ## Model Evaluation
 
-The notebook reports three regression metrics:
+The models are evaluated using:
 
-- **MAE (Mean Absolute Error):** Average absolute difference between actual and predicted values.
-- **RMSE (Root Mean Squared Error):** Square root of the mean squared prediction error.
-- **R² (Coefficient of Determination):** Indicates how well the model explains variation in the target.
+- **MAE (Mean Absolute Error):** Measures the average absolute prediction error.
+- **RMSE (Root Mean Squared Error):** Penalizes larger prediction errors more heavily.
+- **R² Score:** Measures how well the model explains variations in apartment prices.
 
-Toman and USD targets are evaluated separately. Their MAE and RMSE values should not be compared directly because they use different currencies and scales.
+Toman and USD predictions are evaluated separately.
 
-## Important Notes and Limitations
+## Future Improvements
 
-- The IQR rule is a statistical method for flagging unusually large area values. It does not prove that every removed apartment is an incorrect record.
-- The notebook uses a simple one-hot encoding approach for neighborhood names. A new prediction should use an address category represented in the training data.
-- The models are intended as an educational baseline. Further work could include cross-validation, more careful preprocessing, model comparison, and additional feature engineering.
-- The USD target may be closely related to the Toman target through a conversion rate. Check the relationship between the two columns before interpreting them as independent outcomes.
-
-## Author
-
-Mahan
+- Improve data preprocessing.
+- Experiment with additional regression algorithms.
+- Compare model performance.
+- Improve feature selection and model accuracy.
+- Explore more advanced Machine Learning techniques.
 
 ## Project Type
 
-Educational Machine Learning / Regression Project
+Educational Machine Learning / Regression Project.
